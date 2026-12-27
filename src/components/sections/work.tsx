@@ -70,18 +70,18 @@ const projects: Project[] = [
   },
   {
     kicker: "Education · Website",
-    title: "Shrishti Kinder International School",
-    text: "A bright, admissions-focused website for a kindergarten and international school in Nagercoil.",
+    title: "Shrishti International School",
+    text: "A warm, admissions-focused website for a play school and kindergarten in Nagercoil, with a page for every class.",
     points: [
-      "Online admission form and WhatsApp enquiries",
-      "Facilities, programmes and photo gallery",
+      "Online admission form and WhatsApp enquiries for each class",
+      "Class pages with ages, timings and what children learn",
       "Local SEO so parents find the school on Google",
       "Fast and mobile-friendly for busy parents",
     ],
     tech: ["Responsive web", "Local SEO", "Admission form"],
     accent: "from-amber-400/30 via-brand-3/20 to-transparent",
-    image: { src: "/projects/shrishti-kinder.webp", alt: "Shrishti Kinder International School website home page" },
-    liveUrl: "https://shrishtikinderinternational.school",
+    image: { src: "/projects/shrishti-kinder.webp", alt: "Shrishti International School website home page: Where little minds bloom with joy" },
+    liveUrl: "https://sureshbjra.github.io/Shrishti-international-school-site/",
   },
 ];
 
