@@ -138,7 +138,13 @@ export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) 
 
       <div className="[perspective:1600px]" onPointerMove={onMove}>
         <motion.div style={reduce || small ? undefined : { rotateX: rx, rotateY: ry }} className="relative [transform-style:preserve-3d]">
-          <AnimatePresence initial={false} custom={dir} mode="popLayout">
+          {/* The stage takes its height from a hidden copy of one slide, and the real slides sit on top of it,
+            so the height is the same for every project and never jumps while slides change. */}
+          <div className="relative [transform-style:preserve-3d]">
+          <div aria-hidden className="invisible pr-[13%] pb-[9%]">
+            <BrowserMock project={projects[0]} sizes="(min-width: 1024px) 600px, 92vw" />
+          </div>
+          <AnimatePresence initial={false} custom={dir}>
             <motion.div
               key={project.slug}
               custom={dir}
@@ -151,7 +157,7 @@ export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) 
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.25}
               onDragEnd={onDragEnd}
-              className="relative cursor-grab touch-pan-y will-change-transform [transform-style:preserve-3d] active:cursor-grabbing"
+              className="absolute inset-0 cursor-grab touch-pan-y will-change-transform [transform-style:preserve-3d] active:cursor-grabbing"
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${count}: ${project.title}`}
@@ -193,21 +199,24 @@ export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) 
               </a>
             </motion.div>
           </AnimatePresence>
+          </div>
         </motion.div>
       </div>
 
       {/* Caption and controls */}
       <div className="mt-3 flex items-end justify-between gap-3 sm:mt-6 sm:gap-4">
-        <div className="min-w-0 flex-1 text-left" aria-live="polite">
-          <AnimatePresence mode="wait" initial={false}>
+        {/* One fixed-height cell: old and new captions overlap, so the height never changes between slides. */}
+        <div className="grid h-[3.9rem] min-w-0 flex-1 overflow-hidden text-left sm:h-[5.25rem]" aria-live="polite">
+          <AnimatePresence initial={false}>
             <motion.div
               key={project.slug}
+              className="[grid-area:1/1] min-w-0"
               initial="hidden"
               animate="show"
               exit="hidden"
-              transition={{ staggerChildren: 0.08, delayChildren: 0.15 }}
+              transition={{ staggerChildren: 0.06, delayChildren: 0.12 }}
             >
-              <motion.p variants={caption} className="text-[11px] tracking-[0.16em] text-[var(--hero-c)] uppercase">
+              <motion.p variants={caption} className="truncate text-[11px] tracking-[0.14em] text-[var(--hero-c)] uppercase">
                 {project.kicker}
               </motion.p>
               <motion.p variants={caption} className="mt-0.5 truncate font-display text-lg font-semibold sm:mt-1 sm:text-2xl">
