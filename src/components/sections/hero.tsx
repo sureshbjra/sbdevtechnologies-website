@@ -3,8 +3,8 @@
 import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, MapPin, ShieldCheck, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { HeroSlider } from "@/components/hero-slider";
+import { projects } from "@/lib/projects";
 
 const words = ["web apps", "mobile apps", "websites", "dashboards", "online stores"];
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -24,7 +24,7 @@ function RotatingWord() {
           animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
           exit={{ y: "-60%", opacity: 0, filter: "blur(10px)" }}
           transition={{ duration: 0.6, ease }}
-          className="text-gradient col-start-1 row-start-1 whitespace-nowrap pb-2"
+          className="hero-word col-start-1 row-start-1 whitespace-nowrap pb-2"
         >
           {words[index]}
         </motion.span>
@@ -33,13 +33,55 @@ function RotatingWord() {
   );
 }
 
-function Aurora() {
+/** Morphing colour blobs and floating sparks, all in the active site's colours. */
+function Backdrop() {
+  const sparks = React.useMemo(
+    () =>
+      Array.from({ length: 18 }, (_, i) => ({
+        left: `${(i * 53) % 100}%`,
+        top: `${55 + ((i * 37) % 45)}%`,
+        size: 2 + (i % 3),
+        dur: `${8 + (i % 5) * 1.6}s`,
+        delay: `${-(i * 0.9)}s`,
+        dx: `${((i % 5) - 2) * 18}px`,
+        color: i % 3 === 0 ? "var(--hero-c)" : i % 3 === 1 ? "var(--hero-b)" : "#ffffff",
+      })),
+    [],
+  );
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <div className="bg-grid mask-radial absolute inset-0 opacity-70" />
-      <div className="animate-aurora absolute -top-40 left-1/2 h-[38rem] w-[38rem] -translate-x-[70%] rounded-full bg-brand-1/40 blur-[120px]" />
-      <div className="animate-aurora absolute -top-20 left-1/2 h-[30rem] w-[30rem] -translate-x-[10%] rounded-full bg-brand-2/30 blur-[120px] [animation-delay:-6s]" />
-      <div className="animate-aurora absolute top-40 left-1/2 h-[24rem] w-[24rem] translate-x-[20%] rounded-full bg-brand-3/25 blur-[120px] [animation-delay:-12s]" />
+      <div className="bg-grid mask-radial absolute inset-0 opacity-50" />
+      <div
+        className="blob-morph absolute -top-48 -left-40 h-[34rem] w-[34rem] opacity-50 blur-[110px]"
+        style={{ background: "var(--hero-a)" }}
+      />
+      <div
+        className="blob-morph absolute top-10 right-[-10rem] h-[38rem] w-[38rem] opacity-45 blur-[120px] [animation-delay:-5s]"
+        style={{ background: "var(--hero-b)" }}
+      />
+      <div
+        className="blob-morph absolute bottom-[-12rem] left-1/3 h-[26rem] w-[26rem] opacity-30 blur-[120px] [animation-delay:-10s]"
+        style={{ background: "var(--hero-c)" }}
+      />
+      {sparks.map((s, i) => (
+        <span
+          key={i}
+          className="particle absolute rounded-full"
+          style={
+            {
+              left: s.left,
+              top: s.top,
+              width: s.size,
+              height: s.size,
+              background: s.color,
+              boxShadow: `0 0 10px ${s.color}`,
+              "--dur": s.dur,
+              "--delay": s.delay,
+              "--dx": s.dx,
+            } as React.CSSProperties
+          }
+        />
+      ))}
       <div className="noise absolute inset-0 opacity-[0.06] mix-blend-overlay" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
     </div>
@@ -47,92 +89,102 @@ function Aurora() {
 }
 
 export function Hero() {
+  const [active, setActive] = React.useState(0);
+  const theme = projects[active].theme;
+
   return (
-    <section className="relative isolate overflow-hidden px-4 pt-32 pb-16 sm:pt-40">
-      <Aurora />
-      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
-      <div className="text-center lg:text-left">
-        <motion.a
-          href="#contact"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease }}
-          className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pr-3 pl-1 text-xs text-muted-foreground backdrop-blur transition-colors hover:border-white/20 hover:text-foreground sm:text-sm"
-        >
-          <span className="relative flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-emerald-300">
-            <span className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
+    <section
+      className="hero-theme relative isolate overflow-hidden px-4 pt-28 pb-14 sm:pt-40 sm:pb-16"
+      style={{ "--hero-a": theme.a, "--hero-b": theme.b, "--hero-c": theme.c } as React.CSSProperties}
+    >
+      <Backdrop />
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-10 sm:gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
+        <div className="min-w-0 text-center lg:text-left">
+          <motion.a
+            href="#contact"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease }}
+            className="group inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pr-3 pl-1 text-xs text-muted-foreground backdrop-blur transition-colors hover:border-white/20 hover:text-foreground sm:text-sm"
+          >
+            <span className="relative flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-emerald-300">
+              <span className="relative flex size-1.5">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
+              </span>
+              Open
             </span>
-            Open
-          </span>
-          Now taking new projects for 2027
-          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-        </motion.a>
+            <span className="truncate">Taking new projects for 2027</span>
+            <ArrowRight className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
+          </motion.a>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 1, ease, delay: 0.1 }}
-          className="mt-8 font-display text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.04em] text-balance sm:text-6xl lg:text-[3.5rem] xl:text-[4rem]"
-        >
-          We design and build
-          <br />
-          <RotatingWord /> <span className="text-foreground/90">that grow</span>
-        </motion.h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 1, ease, delay: 0.1 }}
+            className="mt-6 font-display text-[2.3rem] leading-[1.06] font-semibold tracking-[-0.04em] text-balance sm:mt-8 sm:text-6xl lg:text-[3.5rem] xl:text-[4rem]"
+          >
+            We design and build <RotatingWord /> <span className="text-foreground/90">that grow</span>
+          </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 0.25 }}
-          className="mx-auto mt-6 max-w-xl text-base text-pretty text-muted-foreground sm:text-lg lg:mx-0"
-        >
-          A web and mobile app development company from Kanyakumari, India. Swipe through apps and
-          websites we built that people use every day, then let's build yours.
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease, delay: 0.25 }}
+            className="mx-auto mt-5 max-w-xl text-[0.95rem] text-pretty text-muted-foreground sm:mt-6 sm:text-lg lg:mx-0"
+          >
+            A web and mobile app development company from Kanyakumari, India. Swipe through apps and websites we
+            built that people use every day, then let&apos;s build yours.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease, delay: 0.4 }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-10 lg:justify-start"
+          >
+            <a
+              href="#contact"
+              className="group inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold text-[#0b0b12] shadow-[0_10px_40px_-10px_var(--hero-c)] transition-transform hover:-translate-y-0.5 sm:h-13 sm:px-7 sm:text-base"
+              style={{ background: "linear-gradient(120deg, var(--hero-c), #ffffff)" }}
+            >
+              Start your project
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href="#showcase"
+              className="inline-flex h-12 items-center rounded-full border border-white/15 bg-white/[0.04] px-6 text-sm font-semibold backdrop-blur transition-colors hover:bg-white/10 sm:h-13 sm:px-7 sm:text-base"
+            >
+              See live projects
+            </a>
+          </motion.div>
+
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, ease, delay: 0.6 }}
+            className="mt-7 hidden flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground sm:flex lg:justify-start"
+          >
+            <li className="flex items-center gap-1.5">
+              <MapPin className="size-3.5 text-[var(--hero-c)]" aria-hidden /> Kanyakumari, India
+            </li>
+            <li className="flex items-center gap-1.5">
+              <ShieldCheck className="size-3.5 text-[var(--hero-c)]" aria-hidden /> 4 products live
+            </li>
+            <li className="flex items-center gap-1.5">
+              <Sparkles className="size-3.5 text-[var(--hero-c)]" aria-hidden /> Clients in India and abroad
+            </li>
+          </motion.ul>
+        </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 0.4 }}
-          className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
+          initial={{ opacity: 0, y: 40, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1.1, ease, delay: 0.3 }}
+          className="mx-auto w-full min-w-0 max-w-2xl lg:max-w-none"
         >
-          <Button asChild size="lg">
-            <a href="#contact">
-              Start your project <ArrowRight />
-            </a>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <a href="#showcase">See live projects</a>
-          </Button>
+          <HeroSlider onIndexChange={setActive} />
         </motion.div>
-
-        <motion.ul
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, ease, delay: 0.6 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground sm:text-sm lg:justify-start"
-        >
-          <li className="flex items-center gap-1.5">
-            <MapPin className="size-3.5 text-brand-2" aria-hidden /> Kanyakumari, India
-          </li>
-          <li className="flex items-center gap-1.5">
-            <ShieldCheck className="size-3.5 text-brand-2" aria-hidden /> 4 products live
-          </li>
-          <li className="flex items-center gap-1.5">
-            <Sparkles className="size-3.5 text-brand-2" aria-hidden /> Clients in India and abroad
-          </li>
-        </motion.ul>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 40, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 1.1, ease, delay: 0.3 }}
-        className="mx-auto w-full max-w-2xl lg:max-w-none"
-      >
-        <HeroSlider />
-      </motion.div>
       </div>
     </section>
   );

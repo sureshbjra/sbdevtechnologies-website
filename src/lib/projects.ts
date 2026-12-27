@@ -16,6 +16,8 @@ export type Project = {
   mobile: { src: string; alt: string };
   /** Opened by the Live site button. */
   liveUrl: string;
+  /** Brand colours taken from the site, used by the hero as its slide comes in. */
+  theme: { a: string; b: string; c: string };
 };
 
 export const projects: Project[] = [
@@ -40,6 +42,7 @@ export const projects: Project[] = [
     },
     mobile: { src: "/projects/fijigo-mobile.webp", alt: "FijiGo website on a phone: Your Ride. Your Island. Your Way." },
     liveUrl: "https://fiji-go.com/",
+    theme: { a: "#1d4fd8", b: "#06b6d4", c: "#fbbf24" },
   },
   {
     slug: "rr-dental",
@@ -59,6 +62,7 @@ export const projects: Project[] = [
     image: { src: "/projects/rr-dental.webp", alt: "RR Dental Hospital website home page with a glowing 3D tooth" },
     mobile: { src: "/projects/rr-dental-mobile.webp", alt: "RR Dental Hospital website on a phone with a 3D tooth" },
     liveUrl: "https://sureshbjra.github.io/rr-dental-website/",
+    theme: { a: "#0b3b7a", b: "#0ea5e9", c: "#5eead4" },
   },
   {
     slug: "vlc-pickles",
@@ -78,6 +82,7 @@ export const projects: Project[] = [
     image: { src: "/projects/vlc-pickles.webp", alt: "VLC Pickles online shop showing a jar of pure honey" },
     mobile: { src: "/projects/vlc-pickles-mobile.webp", alt: "VLC Pickles shop on a phone showing a jar of beef pickle" },
     liveUrl: "https://vlcpickles.com",
+    theme: { a: "#a3132a", b: "#ea580c", c: "#fcd34d" },
   },
   {
     slug: "shrishti-school",
@@ -103,6 +108,7 @@ export const projects: Project[] = [
       alt: "Shrishti International School website on a phone",
     },
     liveUrl: "https://sureshbjra.github.io/Shrishti-international-school-site/",
+    theme: { a: "#c2502a", b: "#1e40af", c: "#fdba74" },
   },
 ];
 

@@ -17,7 +17,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const reverse = index % 2 === 1;
 
   return (
-    <div ref={ref} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div ref={ref} className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <Reveal className={cn(reverse && "lg:order-2")}>
         <p className="text-xs font-medium tracking-[0.18em] text-brand-2 uppercase">{project.kicker}</p>
         <h3 className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{project.title}</h3>

@@ -24,7 +24,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
  * Swipe or drag, arrow keys, dots, hover tilt with a glow that follows the
  * pointer, auto-play that pauses on hover/focus, click to open the live site.
  */
-export function HeroSlider() {
+export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) => void }) {
   const reduce = useReducedMotion();
   const [[index, dir], setState] = React.useState<[number, number]>([0, 1]);
   const [paused, setPaused] = React.useState(false);
@@ -42,6 +42,10 @@ export function HeroSlider() {
   );
   const next = React.useCallback(() => go(index + 1, 1), [go, index]);
   const prev = React.useCallback(() => go(index - 1, -1), [go, index]);
+
+  React.useEffect(() => {
+    onIndexChange?.(index);
+  }, [index, onIndexChange]);
 
   const auto = playing && !paused && !reduce;
   React.useEffect(() => {
@@ -76,9 +80,19 @@ export function HeroSlider() {
   }
 
   const variants = {
-    enter: (d: number) => ({ opacity: 0, x: reduce ? 0 : d * 80, scale: reduce ? 1 : 0.94, filter: "blur(8px)" }),
-    center: { opacity: 1, x: 0, scale: 1, filter: "blur(0px)" },
-    exit: (d: number) => ({ opacity: 0, x: reduce ? 0 : d * -80, scale: reduce ? 1 : 0.94, filter: "blur(8px)" }),
+    enter: (d: number) =>
+      reduce
+        ? { opacity: 0 }
+        : { opacity: 0, x: `${d * 38}%`, rotateY: d * -38, z: -220, scale: 0.86, filter: "blur(6px)" },
+    center: { opacity: 1, x: "0%", rotateY: 0, z: 0, scale: 1, filter: "blur(0px)" },
+    exit: (d: number) =>
+      reduce
+        ? { opacity: 0 }
+        : { opacity: 0, x: `${d * -38}%`, rotateY: d * 38, z: -220, scale: 0.86, filter: "blur(6px)" },
+  };
+  const caption = {
+    hidden: { opacity: 0, y: 14, filter: "blur(6px)" },
+    show: { opacity: 1, y: 0, filter: "blur(0px)" },
   };
 
   return (
@@ -96,21 +110,12 @@ export function HeroSlider() {
         if (e.key === "ArrowLeft") prev();
       }}
     >
-      {/* Colour wash that changes with the project */}
-      <AnimatePresence initial={false}>
-        <motion.div
-          key={project.slug}
-          aria-hidden
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.55 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.9 }}
-          className={cn(
-            "pointer-events-none absolute -inset-10 -z-10 rounded-[3rem] bg-gradient-to-br blur-[90px]",
-            project.banner,
-          )}
-        />
-      </AnimatePresence>
+      {/* Colour wash in the active site's colours */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] opacity-60 blur-[80px] sm:-inset-12"
+        style={{ background: "radial-gradient(60% 60% at 30% 40%, var(--hero-a), transparent 70%), radial-gradient(50% 50% at 75% 70%, var(--hero-b), transparent 70%)" }}
+      />
 
       <div className="[perspective:1600px]" onPointerMove={onMove}>
         <motion.div style={reduce ? undefined : { rotateX: rx, rotateY: ry }} className="relative [transform-style:preserve-3d]">
@@ -122,12 +127,12 @@ export function HeroSlider() {
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: 0.7, ease }}
+              transition={{ duration: 0.9, ease }}
               drag={reduce ? false : "x"}
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.25}
               onDragEnd={onDragEnd}
-              className="relative cursor-grab touch-pan-y active:cursor-grabbing"
+              className="relative cursor-grab touch-pan-y [transform-style:preserve-3d] active:cursor-grabbing"
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${count}: ${project.title}`}
@@ -156,9 +161,9 @@ export function HeroSlider() {
                   )}
                 </div>
                 <motion.div
-                  initial={{ y: 30, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.25, duration: 0.7, ease }}
+                  initial={reduce ? { opacity: 0 } : { y: 60, opacity: 0, rotate: 8 }}
+                  animate={{ y: 0, opacity: 1, rotate: 0 }}
+                  transition={{ delay: 0.35, type: "spring", stiffness: 120, damping: 14 }}
                   className="absolute right-0 bottom-0 w-[25%] [transform:translateZ(60px)]"
                 >
                   <PhoneMock project={project} />
@@ -173,21 +178,25 @@ export function HeroSlider() {
       </div>
 
       {/* Caption and controls */}
-      <div className="mt-6 flex items-end justify-between gap-4">
-        <div className="min-w-0 text-left" aria-live="polite">
+      <div className="mt-5 flex items-end justify-between gap-3 sm:mt-6 sm:gap-4">
+        <div className="min-w-0 flex-1 text-left" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={project.slug}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.35 }}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              transition={{ staggerChildren: 0.08, delayChildren: 0.15 }}
             >
-              <p className="text-[11px] tracking-[0.16em] text-brand-2 uppercase">{project.kicker}</p>
-              <p className="mt-1 truncate font-display text-xl font-semibold">{project.title}</p>
-              <p className="truncate text-sm text-muted-foreground">
+              <motion.p variants={caption} className="text-[11px] tracking-[0.16em] text-[var(--hero-c)] uppercase">
+                {project.kicker}
+              </motion.p>
+              <motion.p variants={caption} className="mt-1 truncate font-display text-xl font-semibold sm:text-2xl">
+                {project.title}
+              </motion.p>
+              <motion.p variants={caption} className="truncate text-sm text-muted-foreground">
                 {project.tagline} · <span className="text-foreground/70">{hostOf(project.liveUrl)}</span>
-              </p>
+              </motion.p>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -196,7 +205,7 @@ export function HeroSlider() {
             type="button"
             onClick={prev}
             aria-label="Previous project"
-            className="grid size-10 place-items-center rounded-full border border-white/15 bg-white/[0.04] transition-colors hover:bg-white/10"
+            className="grid size-9 place-items-center sm:size-10 rounded-full border border-white/15 bg-white/[0.04] transition-colors hover:bg-white/10"
           >
             <ChevronLeft className="size-4" />
           </button>
@@ -204,7 +213,7 @@ export function HeroSlider() {
             type="button"
             onClick={next}
             aria-label="Next project"
-            className="grid size-10 place-items-center rounded-full border border-white/15 bg-white/[0.04] transition-colors hover:bg-white/10"
+            className="grid size-9 place-items-center sm:size-10 rounded-full border border-white/15 bg-white/[0.04] transition-colors hover:bg-white/10"
           >
             <ChevronRight className="size-4" />
           </button>
@@ -213,7 +222,7 @@ export function HeroSlider() {
               type="button"
               onClick={() => setPlaying((p) => !p)}
               aria-label={playing ? "Pause auto-play" : "Play auto-play"}
-              className="grid size-10 place-items-center rounded-full border border-white/15 bg-white/[0.04] transition-colors hover:bg-white/10"
+              className="grid size-9 place-items-center sm:size-10 rounded-full border border-white/15 bg-white/[0.04] transition-colors hover:bg-white/10"
             >
               {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
             </button>
@@ -236,7 +245,8 @@ export function HeroSlider() {
             {i === index && (
               <motion.span
                 key={progressKey}
-                className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-brand-1 to-brand-2"
+                className="absolute inset-y-0 left-0 rounded-full"
+                style={{ background: "linear-gradient(90deg, var(--hero-b), var(--hero-c))" }}
                 initial={{ width: auto ? "0%" : "100%" }}
                 animate={{ width: "100%" }}
                 transition={{ duration: auto ? AUTOPLAY_MS / 1000 : 0, ease: "linear" }}
