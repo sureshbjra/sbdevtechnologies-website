@@ -10,6 +10,10 @@ Company website for [SB Dev Technologies](https://sbdevtechnologies.com): custom
 - React Hook Form + Zod for the contact form
 - [Resend](https://resend.com) to email contact form messages
 
+## Node version
+
+Use **Node.js 26 (LTS)**, set in `.nvmrc`. Anything from Node 20.9 up works.
+
 ## Run locally
 
 ```bash
