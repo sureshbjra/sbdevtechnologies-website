@@ -36,7 +36,11 @@ const projects: Project[] = [
     ],
     tech: ["Customer & driver apps", "Node.js API", "Next.js", "PostgreSQL", "AWS"],
     accent: "from-brand-1/40 via-brand-3/20 to-transparent",
-    visual: "ride",
+    image: {
+      src: "/projects/fijigo.webp",
+      alt: "FijiGo homepage: Your Ride. Your Journey. Your Way. with a FijiGo taxi and a rider booking on her phone",
+    },
+    liveUrl: "https://fiji-go.com/",
   },
   {
     kicker: "Healthcare · Website",
