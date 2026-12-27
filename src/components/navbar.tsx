@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { Logo } from "@/components/icons";
+import { LogoLockup } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -38,10 +38,7 @@ export function Navbar() {
         aria-label="Main"
       >
         <Link href="/" className="flex items-center gap-2.5 pl-2" aria-label={`${site.name} home`}>
-          <Logo className="size-8" />
-          <span className="font-display text-[15px] font-semibold tracking-tight">
-            SB Dev <span className="text-muted-foreground">Technologies</span>
-          </span>
+          <LogoLockup />
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">

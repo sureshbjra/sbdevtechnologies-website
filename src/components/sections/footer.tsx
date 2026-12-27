@@ -1,4 +1,4 @@
-import { GithubIcon, LinkedinIcon, Logo, XIcon } from "@/components/icons";
+import { GithubIcon, LinkedinIcon, LogoLockup, XIcon } from "@/components/icons";
 import { site } from "@/lib/site";
 
 export function Footer() {
@@ -12,10 +12,7 @@ export function Footer() {
     <footer className="relative border-t border-white/[0.06] px-4 pt-16 pb-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
-          <div className="flex items-center gap-2.5">
-            <Logo className="size-8" />
-            <span className="font-display font-semibold tracking-tight">{site.name}</span>
-          </div>
+          <LogoLockup />
           <p className="mt-4 text-sm text-muted-foreground">{site.description}</p>
         </div>
 

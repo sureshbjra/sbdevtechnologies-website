@@ -3,7 +3,8 @@ export const site = {
   shortName: "SB Dev",
   tagline: "Custom web and mobile app development",
   description:
-    "SB Dev Technologies builds custom web apps, mobile apps and real-time platforms for startups and businesses worldwide. From idea to launch, and beyond.",
+    "SB Dev Technologies is a custom software development company building web apps, Android and iOS apps, taxi booking platforms and GPS tracking dashboards for startups and businesses worldwide.",
+  title: "SB Dev Technologies | Custom Web & Mobile App Development Company",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sbdevtechnologies.com",
   email: "ceo@sbdevtechnologies.com",
   location: "Tamil Nadu, India",

@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
 
 export function GithubIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -24,29 +24,53 @@ export function XIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, title }: { className?: string; title?: string }) {
+  const id = useId().replace(/:/g, "");
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+    <svg viewBox="0 0 64 64" className={className} role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
+      {title ? <title>{title}</title> : null}
       <defs>
-        <linearGradient id="sb-logo" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-          <stop stopColor="oklch(0.78 0.14 210)" />
-          <stop offset="0.5" stopColor="oklch(0.66 0.21 285)" />
-          <stop offset="1" stopColor="oklch(0.74 0.19 340)" />
+        <linearGradient id={`${id}-g`} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#38C6E8" />
+          <stop offset="0.5" stopColor="#7C5CFA" />
+          <stop offset="1" stopColor="#EC5AA8" />
+        </linearGradient>
+        <linearGradient id={`${id}-h`} x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.28" />
+          <stop offset="0.5" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <rect width="32" height="32" rx="9" fill="url(#sb-logo)" />
-      <text
-        x="16"
-        y="21.5"
-        textAnchor="middle"
-        fontFamily="ui-sans-serif, system-ui, sans-serif"
-        fontSize="14"
-        fontWeight="800"
-        letterSpacing="-0.5"
-        fill="white"
+      <rect width="64" height="64" rx="16" fill={`url(#${id}-g)`} />
+      <rect width="64" height="64" rx="16" fill={`url(#${id}-h)`} />
+      <g
+        transform="translate(28 32) scale(0.86) translate(-32 -32)"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="5.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       >
-        SB
-      </text>
+        <path d="M28 18H19.5a7 7 0 0 0 0 14h5a7 7 0 0 1 0 14H13" />
+        <path d="M36 18v28M36 18h7.5a7 7 0 0 1 0 14H36M36 32h8.5a7 7 0 0 1 0 14H36" />
+      </g>
+      <circle cx="52.5" cy="44" r="3" fill="#fff" />
     </svg>
+  );
+}
+
+/** Mark + wordmark, for the header and footer. */
+export function LogoLockup({ className }: { className?: string }) {
+  return (
+    <span className={className}>
+      <span className="flex items-center gap-2.5">
+        <Logo className="size-9 shrink-0 drop-shadow-[0_4px_14px_rgb(124_92_250/0.45)]" />
+        <span className="flex flex-col leading-none">
+          <span className="font-display text-[17px] font-bold tracking-tight">SB Dev</span>
+          <span className="mt-1 text-[9.5px] font-medium tracking-[0.28em] text-muted-foreground uppercase">
+            Technologies
+          </span>
+        </span>
+      </span>
+    </span>
   );
 }

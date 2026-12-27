@@ -46,3 +46,19 @@ Without the Resend values the form shows a friendly "email us directly" message 
 - Page sections: `src/components/sections/*`
 - Case studies: `src/components/sections/work.tsx` (client names are left out on purpose until each client agrees)
 - Colours and effects: `src/app/globals.css`
+
+## Logo
+
+- Mark: `public/logo-mark.svg` (also `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`, `public/icon-192.png`, `public/logo-512.png`)
+- Full logo on dark: `public/logo.svg`
+- In the site: `Logo` and `LogoLockup` in `src/components/icons.tsx`
+
+## SEO
+
+Included: page title and description, canonical URL, Open Graph and Twitter share images, `robots.txt`, `sitemap.xml`, web manifest, and schema.org structured data (Organization, ProfessionalService with services, WebSite, FAQPage) in `src/lib/seo.ts`.
+
+After the site is live:
+
+1. Add the site to [Google Search Console](https://search.google.com/search-console), put the verification code in `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, and submit `https://sbdevtechnologies.com/sitemap.xml`.
+2. Do the same in Bing Webmaster Tools.
+3. Create a Google Business Profile and a LinkedIn company page, then add the LinkedIn link in `src/lib/site.ts`.

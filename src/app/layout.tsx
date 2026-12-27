@@ -10,35 +10,52 @@ const display = Bricolage_Grotesque({ variable: "--font-display", subsets: ["lat
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} | ${site.tagline}`,
-    template: `%s | ${site.name}`,
-  },
+  title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "technology",
   keywords: [
-    "custom software development",
-    "web app development",
-    "mobile app development",
-    "Next.js development company",
-    "React Native developers",
-    "SaaS development",
+    "custom software development company",
+    "web app development company",
+    "mobile app development company",
+    "Android and iOS app development",
     "taxi booking app development",
-    "GPS tracking software",
-    "hire developers India",
+    "ride-hailing app development",
+    "GPS tracking software development",
+    "fleet management dashboard",
+    "SaaS development",
+    "Next.js development agency",
+    "React Native app developers",
+    "hire app developers in India",
+    "outsource software development India",
+    "offshore development team",
   ],
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: site.url,
+    locale: "en_US",
+    url: "/",
     siteName: site.name,
-    title: `${site.name} | ${site.tagline}`,
+    title: site.title,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.tagline}`,
+    title: site.title,
     description: site.description,
   },
-  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  formatDetection: { telephone: false, address: false, email: false },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {

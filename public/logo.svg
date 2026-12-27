@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 200" width="540" height="200">
+  <rect width="540" height="200" fill="#0B0B12"/>
+  <svg x="40" y="40" width="120" height="120" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38C6E8"/>
+      <stop offset="0.5" stop-color="#7C5CFA"/>
+      <stop offset="1" stop-color="#EC5AA8"/>
+    </linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <rect width="64" height="64" rx="16" fill="url(#h)"/>
+  <g transform="translate(28 32) scale(0.86) translate(-32 -32)" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 18H19.5a7 7 0 0 0 0 14h5a7 7 0 0 1 0 14H13"/>
+    <path d="M36 18v28M36 18h7.5a7 7 0 0 1 0 14H36M36 32h8.5a7 7 0 0 1 0 14H36"/>
+  </g>
+  <circle cx="52.5" cy="44" r="3" fill="#fff"/>
+  </svg>
+  <text x="190" y="112" font-family="Inter Display, Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-2" fill="#F5F5FA">SB Dev</text>
+  <text x="192" y="152" font-family="Inter, Helvetica, Arial, sans-serif" font-size="29" font-weight="500" letter-spacing="6" fill="#A1A1B5">TECHNOLOGIES</text>
+</svg>
