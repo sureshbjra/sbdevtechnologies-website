@@ -2,44 +2,88 @@
 
 import * as React from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { Activity, ArrowUpRight, Bell, Calendar, Car, Check, CreditCard, MapPin, Route, Users } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Bell, Calendar, Car, Check, CreditCard, Lock, MapPin, Route } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
-/*
- * TODO(Suresh): these case studies describe your real projects without naming
- * the clients. Add client names, links or screenshots only once each client
- * has said it's OK to show them publicly.
- */
-const projects = [
+type Project = {
+  kicker: string;
+  title: string;
+  text: string;
+  points: string[];
+  tech: string[];
+  accent: string;
+  /** Screenshot in /public/projects, shown in a browser frame. */
+  image?: { src: string; alt: string };
+  /** Address shown in the frame's bar and opened by the Live site button. */
+  liveUrl?: string;
+  /** Mock visual used when there is no public site to show. */
+  visual?: "ride";
+};
+
+const projects: Project[] = [
   {
-    kicker: "Ride-hailing · Mobile + Web",
-    title: "Taxi booking and dispatch platform",
-    text: "A complete ride-hailing product for a taxi operator: a customer app, a driver app and an admin dashboard working together in real time.",
+    kicker: "Ride-hailing · Mobile + Web · Fiji",
+    title: "FijiGo",
+    text: "A complete taxi booking platform for Fiji: a customer app, a driver app and an admin dashboard working together in real time.",
     points: [
       "Live driver tracking and instant ride matching",
-      "Scheduled rides, driver subscriptions and coverage rules",
-      "Mobile wallet payments and SMS notifications",
-      "Admin dashboard with analytics and settings",
+      "Scheduled rides, fare calculation and dispatch",
+      "GPS vehicle tracking dashboard for the fleet",
+      "Admin dashboard with trips, drivers and analytics",
     ],
+    tech: ["Customer & driver apps", "Node.js API", "Next.js", "PostgreSQL", "AWS"],
     accent: "from-brand-1/40 via-brand-3/20 to-transparent",
     visual: "ride",
   },
   {
-    kicker: "Fleet · Real-time dashboard",
-    title: "GPS vehicle tracking dashboard",
-    text: "A live fleet dashboard that shows where every vehicle is, where it has been, and what needs attention right now.",
+    kicker: "Healthcare · Website",
+    title: "RR Dental Hospital",
+    text: "A modern, 3D-led website for a dental hospital, built to explain treatments clearly and turn visitors into booked appointments.",
     points: [
-      "Live map of every vehicle, updated in seconds",
-      "Trip history and route playback",
-      "Alerts for speed, stops and geofences",
-      "Reports teams can export and share",
+      "Interactive 3D tooth that tells the care journey as you scroll",
+      "Treatment guide, doctors, technology and smile gallery pages",
+      "Before and after comparison slider",
+      "Online appointment booking",
     ],
+    tech: ["Next.js", "3D / WebGL", "Motion", "Tailwind CSS"],
     accent: "from-brand-2/40 via-brand-1/20 to-transparent",
-    visual: "fleet",
+    image: { src: "/projects/rr-dental.webp", alt: "RR Dental Hospital website home page with a glowing 3D tooth" },
+    liveUrl: "https://sureshbjra.github.io/rr-dental-website/",
   },
-] as const;
+  {
+    kicker: "E-commerce · Website + Dashboard",
+    title: "VLC Pickles",
+    text: "An online shop for a family pickle kitchen in Kanyakumari, with ordering on WhatsApp and a dashboard the staff use to run orders.",
+    points: [
+      "Product showcase with sizes, prices and favourites",
+      "Cart that sends the order straight to WhatsApp",
+      "Order tracking for customers",
+      "Staff dashboard for orders and sales",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Multi-language"],
+    accent: "from-brand-3/40 via-brand-1/20 to-transparent",
+    image: { src: "/projects/vlc-pickles.webp", alt: "VLC Pickles online shop showing a jar of pure honey" },
+    liveUrl: "https://vlcpickles.com",
+  },
+  {
+    kicker: "Education · Website",
+    title: "Shrishti Kinder International School",
+    text: "A bright, admissions-focused website for a kindergarten and international school in Nagercoil.",
+    points: [
+      "Online admission form and WhatsApp enquiries",
+      "Facilities, programmes and photo gallery",
+      "Local SEO so parents find the school on Google",
+      "Fast and mobile-friendly for busy parents",
+    ],
+    tech: ["Responsive web", "Local SEO", "Admission form"],
+    accent: "from-amber-400/30 via-brand-3/20 to-transparent",
+    image: { src: "/projects/shrishti-kinder.webp", alt: "Shrishti Kinder International School website home page" },
+    liveUrl: "https://shrishtikinderinternational.school",
+  },
+];
 
 function RideVisual() {
   return (
@@ -87,40 +131,47 @@ function RideVisual() {
   );
 }
 
-function FleetVisual() {
-  const bars = [40, 65, 52, 80, 60, 92, 74];
+function hostOf(url: string) {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+
+function BrowserFrame({ project }: { project: Project }) {
   return (
-    <div className="grid h-full grid-rows-[auto_1fr] gap-3 p-5">
-      <div className="grid grid-cols-3 gap-3">
-        {[
-          { icon: Car, label: "Online" },
-          { icon: Activity, label: "Moving" },
-          { icon: Users, label: "Drivers" },
-        ].map((s) => (
-          <div key={s.label} className="rounded-2xl border border-white/10 bg-background/60 p-3">
-            <s.icon className="size-4 text-brand-2" />
-            <p className="mt-2 text-[11px] text-muted-foreground">{s.label}</p>
-            <div className="mt-1 h-2 w-1/2 rounded-full bg-white/15" />
-          </div>
-        ))}
+    <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-card/80 shadow-2xl backdrop-blur">
+      <div className="flex items-center gap-3 border-b border-white/10 bg-background/60 px-4 py-3">
+        <div className="flex gap-1.5" aria-hidden>
+          <span className="size-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="size-2.5 rounded-full bg-[#febc2e]" />
+          <span className="size-2.5 rounded-full bg-[#28c840]" />
+        </div>
+        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-[11px] text-muted-foreground">
+          <Lock className="size-3 shrink-0" aria-hidden />
+          <span className="truncate">{project.liveUrl ? hostOf(project.liveUrl) : `${project.title} · client platform`}</span>
+        </div>
       </div>
-      <div className="flex items-end gap-2 rounded-2xl border border-white/10 bg-background/60 p-4">
-        {bars.map((h, i) => (
-          <motion.div
-            key={i}
-            className="flex-1 rounded-md bg-gradient-to-t from-brand-1/40 to-brand-2"
-            initial={{ height: "8%" }}
-            whileInView={{ height: `${h}%` }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      <div className="group/shot relative aspect-[16/10] overflow-hidden">
+        {project.image ? (
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            fill
+            sizes="(min-width: 1024px) 560px, 100vw"
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover/shot:scale-[1.04]"
           />
-        ))}
+        ) : (
+          <>
+            <div className="bg-grid absolute inset-0 opacity-40" />
+            <div className="relative h-full">
+              <RideVisual />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
 }
 
-function ProjectCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [60, -60]);
@@ -142,6 +193,29 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
             </li>
           ))}
         </ul>
+        <ul className="mt-8 flex flex-wrap gap-2" aria-label="Technology">
+          {project.tech.map((t) => (
+            <li key={t} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-muted-foreground">
+              {t}
+            </li>
+          ))}
+        </ul>
+        {project.liveUrl ? (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-transform hover:-translate-y-0.5"
+          >
+            Live site
+            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span className="sr-only">(opens {project.title} in a new tab)</span>
+          </a>
+        ) : (
+          <p className="mt-8 inline-flex items-center gap-2 text-xs text-muted-foreground">
+            <Lock className="size-3.5" aria-hidden /> Client platform, demo on request
+          </p>
+        )}
       </Reveal>
 
       <motion.div style={{ y }} className={cn("relative", reverse && "lg:order-1")}>
@@ -149,10 +223,21 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
           aria-hidden
           className={cn("absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br opacity-70 blur-2xl", project.accent)}
         />
-        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 bg-card/80 shadow-2xl backdrop-blur">
-          <div className="bg-grid absolute inset-0 opacity-40" />
-          <div className="relative h-full">{project.visual === "ride" ? <RideVisual /> : <FleetVisual />}</div>
-        </div>
+        {project.liveUrl ? (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open the ${project.title} website in a new tab`}
+            className="relative block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-2"
+          >
+            <BrowserFrame project={project} />
+          </a>
+        ) : (
+          <div className="relative">
+            <BrowserFrame project={project} />
+          </div>
+        )}
       </motion.div>
     </div>
   );
@@ -168,7 +253,7 @@ export function Work() {
             Products we&apos;ve <span className="text-gradient">built and shipped</span>
           </>
         }
-        description="Real products used every day by customers, drivers and operations teams."
+        description="Real products used every day by riders, patients, parents and shoppers. Open any of them live."
       />
       <div className="mx-auto mt-20 flex max-w-6xl flex-col gap-28">
         {projects.map((p, i) => (
