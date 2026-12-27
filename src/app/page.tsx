@@ -1,6 +1,8 @@
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/sections/hero";
 import { TechMarquee } from "@/components/sections/tech-marquee";
+import { Showcase } from "@/components/sections/showcase";
+import { Areas } from "@/components/sections/areas";
 import { Services } from "@/components/sections/services";
 import { Work } from "@/components/sections/work";
 import { Process } from "@/components/sections/process";
@@ -20,11 +22,13 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Showcase />
         <TechMarquee />
         <Services />
         <Work />
         <Process />
         <WhyUs />
+        <Areas />
         <Faq />
         <Cta />
         <Contact />

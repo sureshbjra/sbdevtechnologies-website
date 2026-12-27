@@ -1,4 +1,5 @@
 import { faqs } from "@/lib/faqs";
+import { serviceAreas } from "@/lib/locations";
 import { site } from "@/lib/site";
 
 export const services = [
@@ -33,8 +34,9 @@ export function buildJsonLd() {
           "@type": "ContactPoint",
           contactType: "sales",
           email: site.email,
+          ...(site.phone ? { telephone: site.phone } : {}),
           availableLanguage: ["English", "Tamil"],
-          areaServed: "Worldwide",
+          areaServed: ["IN", "Worldwide"],
         },
       },
       {
@@ -45,8 +47,17 @@ export function buildJsonLd() {
         image: `${site.url}/logo-512.png`,
         email: site.email,
         parentOrganization: { "@id": orgId },
-        address: { "@type": "PostalAddress", addressRegion: "Tamil Nadu", addressCountry: "IN" },
-        areaServed: "Worldwide",
+        ...(site.phone ? { telephone: site.phone } : {}),
+        ...(site.googleBusinessUrl ? { hasMap: site.googleBusinessUrl } : {}),
+        address: {
+          "@type": "PostalAddress",
+          ...(site.address.street ? { streetAddress: site.address.street } : {}),
+          ...(site.address.locality ? { addressLocality: site.address.locality } : {}),
+          ...(site.address.postalCode ? { postalCode: site.address.postalCode } : {}),
+          addressRegion: site.address.region,
+          addressCountry: site.address.country,
+        },
+        areaServed: [...serviceAreas, { "@type": "Place", name: "Worldwide" }],
         knowsLanguage: ["en", "ta"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",

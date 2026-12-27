@@ -56,7 +56,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <a href="#contact">
+            <a href="/#contact">
               Start a project <ArrowUpRight />
             </a>
           </Button>
@@ -87,7 +87,7 @@ export function Navbar() {
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } }}
               className="flex h-full flex-col justify-center gap-2 px-8"
             >
-              {[...site.nav, { label: "Contact", href: "#contact" }].map((item) => (
+              {[...site.nav, { label: "Contact", href: "/#contact" }].map((item) => (
                 <motion.li
                   key={item.href}
                   variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}

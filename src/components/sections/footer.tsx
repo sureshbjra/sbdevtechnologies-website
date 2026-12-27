@@ -1,4 +1,6 @@
 import { GithubIcon, LinkedinIcon, LogoLockup, XIcon } from "@/components/icons";
+import Link from "next/link";
+import { landingPages } from "@/lib/locations";
 import { site } from "@/lib/site";
 
 export function Footer() {
@@ -10,13 +12,13 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-white/[0.06] px-4 pt-16 pb-10">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:items-start md:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-sm">
           <LogoLockup />
           <p className="mt-4 text-sm text-muted-foreground">{site.description}</p>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 text-sm">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 text-sm sm:grid-cols-3">
           <div>
             <p className="font-medium">Company</p>
             <ul className="mt-4 space-y-3 text-muted-foreground">
@@ -30,6 +32,18 @@ export function Footer() {
             </ul>
           </div>
           <div>
+            <p className="font-medium">Areas we serve</p>
+            <ul className="mt-4 space-y-3 text-muted-foreground">
+              {landingPages.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${p.slug}`} className="transition-colors hover:text-foreground">
+                    {p.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
             <p className="font-medium">Contact</p>
             <ul className="mt-4 space-y-3 text-muted-foreground">
               <li>
@@ -37,6 +51,13 @@ export function Footer() {
                   {site.email}
                 </a>
               </li>
+              {site.phone ? (
+                <li>
+                  <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-foreground">
+                    {site.phone}
+                  </a>
+                </li>
+              ) : null}
               <li>{site.location}</li>
             </ul>
           </div>

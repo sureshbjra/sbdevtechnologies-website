@@ -193,9 +193,9 @@ export function Hero() {
           transition={{ duration: 0.9, ease, delay: 0.25 }}
           className="mx-auto mt-6 max-w-2xl text-base text-pretty text-muted-foreground sm:text-lg"
         >
-          SB Dev Technologies is a product engineering studio for startups and businesses worldwide. We turn
-          ideas into fast, reliable web and mobile apps, from the first sketch to launch day and every update
-          after.
+          SB Dev Technologies is a web and mobile app development company from Kanyakumari, India. We turn
+          ideas into fast, reliable websites and apps for businesses here at home and worldwide, from the first
+          sketch to launch day and every update after.
         </motion.p>
 
         <motion.div
@@ -210,9 +210,26 @@ export function Hero() {
             </a>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <a href="#work">See our work</a>
+            <a href="#showcase">See live projects</a>
           </Button>
         </motion.div>
+
+        <motion.ul
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, ease, delay: 0.6 }}
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground sm:text-sm"
+        >
+          <li className="flex items-center gap-1.5">
+            <MapPin className="size-3.5 text-brand-2" aria-hidden /> Kanyakumari, India
+          </li>
+          <li className="flex items-center gap-1.5">
+            <ShieldCheck className="size-3.5 text-brand-2" aria-hidden /> 4 products live
+          </li>
+          <li className="flex items-center gap-1.5">
+            <Sparkles className="size-3.5 text-brand-2" aria-hidden /> Clients in India and abroad
+          </li>
+        </motion.ul>
       </div>
 
       <ProductPreview />

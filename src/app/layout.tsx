@@ -18,6 +18,13 @@ export const metadata: Metadata = {
   publisher: site.name,
   category: "technology",
   keywords: [
+    "web development company in Kanyakumari",
+    "website design Nagercoil",
+    "software company in Kanyakumari district",
+    "app development Marthandam",
+    "IT company Nagercoil",
+    "mobile app development company in India",
+    "web development company in India",
     "custom software development company",
     "web app development company",
     "mobile app development company",
@@ -36,7 +43,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: "/",
     siteName: site.name,
     title: site.title,

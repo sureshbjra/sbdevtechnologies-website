@@ -208,3 +208,17 @@
     background-position: 200% center;
   }
 }
+
+/* Showcase: no auto-scroll for people who prefer less motion; let them swipe instead. */
+@media (prefers-reduced-motion: reduce) {
+  .showcase-track {
+    animation: none !important;
+  }
+  .showcase-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .showcase-dup {
+    display: none;
+  }
+}
