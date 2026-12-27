@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Some hosts (e.g. Hostinger) block local TCP connections, which
+    // Turbopack's default PostCSS child processes need. Worker threads
+    // run in the same process, so the build works there too.
+    turbopackPluginRuntimeStrategy: "forceWorkerThreads",
+  },
   async headers() {
     return [
       {
