@@ -24,8 +24,22 @@ const ease = [0.22, 1, 0.36, 1] as const;
  * Swipe or drag, arrow keys, dots, hover tilt with a glow that follows the
  * pointer, auto-play that pauses on hover/focus, click to open the live site.
  */
+function useIsSmall() {
+  const [small, setSmall] = React.useState(false);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px), (pointer: coarse)");
+    const update = () => setSmall(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return small;
+}
+
 export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) => void }) {
   const reduce = useReducedMotion();
+  // Phones get a lighter slide: transform and opacity only, no blur or deep 3D.
+  const small = useIsSmall();
   const [[index, dir], setState] = React.useState<[number, number]>([0, 1]);
   const [paused, setPaused] = React.useState(false);
   const [playing, setPlaying] = React.useState(true);
@@ -83,17 +97,22 @@ export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) 
     enter: (d: number) =>
       reduce
         ? { opacity: 0 }
-        : { opacity: 0, x: `${d * 38}%`, rotateY: d * -38, z: -220, scale: 0.86, filter: "blur(6px)" },
-    center: { opacity: 1, x: "0%", rotateY: 0, z: 0, scale: 1, filter: "blur(0px)" },
+        : small
+          ? { opacity: 0, x: `${d * 24}%`, scale: 0.94 }
+          : { opacity: 0, x: `${d * 38}%`, rotateY: d * -38, z: -220, scale: 0.86, filter: "blur(6px)" },
+    center: small
+      ? { opacity: 1, x: "0%", scale: 1 }
+      : { opacity: 1, x: "0%", rotateY: 0, z: 0, scale: 1, filter: "blur(0px)" },
     exit: (d: number) =>
       reduce
         ? { opacity: 0 }
-        : { opacity: 0, x: `${d * -38}%`, rotateY: d * 38, z: -220, scale: 0.86, filter: "blur(6px)" },
+        : small
+          ? { opacity: 0, x: `${d * -24}%`, scale: 0.94 }
+          : { opacity: 0, x: `${d * -38}%`, rotateY: d * 38, z: -220, scale: 0.86, filter: "blur(6px)" },
   };
-  const caption = {
-    hidden: { opacity: 0, y: 14, filter: "blur(6px)" },
-    show: { opacity: 1, y: 0, filter: "blur(0px)" },
-  };
+  const caption = small
+    ? { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }
+    : { hidden: { opacity: 0, y: 14, filter: "blur(6px)" }, show: { opacity: 1, y: 0, filter: "blur(0px)" } };
 
   return (
     <div
@@ -113,12 +132,12 @@ export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) 
       {/* Colour wash in the active site's colours */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] opacity-60 blur-[80px] sm:-inset-12"
+        className="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] opacity-50 blur-[50px] sm:-inset-12 sm:opacity-60 sm:blur-[80px]"
         style={{ background: "radial-gradient(60% 60% at 30% 40%, var(--hero-a), transparent 70%), radial-gradient(50% 50% at 75% 70%, var(--hero-b), transparent 70%)" }}
       />
 
       <div className="[perspective:1600px]" onPointerMove={onMove}>
-        <motion.div style={reduce ? undefined : { rotateX: rx, rotateY: ry }} className="relative [transform-style:preserve-3d]">
+        <motion.div style={reduce || small ? undefined : { rotateX: rx, rotateY: ry }} className="relative [transform-style:preserve-3d]">
           <AnimatePresence initial={false} custom={dir} mode="popLayout">
             <motion.div
               key={project.slug}
@@ -127,12 +146,12 @@ export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) 
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: 0.9, ease }}
+              transition={small ? { duration: 0.55, ease } : { duration: 0.9, ease }}
               drag={reduce ? false : "x"}
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.25}
               onDragEnd={onDragEnd}
-              className="relative cursor-grab touch-pan-y [transform-style:preserve-3d] active:cursor-grabbing"
+              className="relative cursor-grab touch-pan-y will-change-transform [transform-style:preserve-3d] active:cursor-grabbing"
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${count}: ${project.title}`}
@@ -178,7 +197,7 @@ export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) 
       </div>
 
       {/* Caption and controls */}
-      <div className="mt-5 flex items-end justify-between gap-3 sm:mt-6 sm:gap-4">
+      <div className="mt-3 flex items-end justify-between gap-3 sm:mt-6 sm:gap-4">
         <div className="min-w-0 flex-1 text-left" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -191,7 +210,7 @@ export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) 
               <motion.p variants={caption} className="text-[11px] tracking-[0.16em] text-[var(--hero-c)] uppercase">
                 {project.kicker}
               </motion.p>
-              <motion.p variants={caption} className="mt-1 truncate font-display text-xl font-semibold sm:text-2xl">
+              <motion.p variants={caption} className="mt-0.5 truncate font-display text-lg font-semibold sm:mt-1 sm:text-2xl">
                 {project.title}
               </motion.p>
               <motion.p variants={caption} className="truncate text-sm text-muted-foreground">
@@ -231,7 +250,7 @@ export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) 
       </div>
 
       {/* Progress dots */}
-      <div className="mt-5 flex gap-2" role="tablist" aria-label="Choose a project">
+      <div className="mt-3 flex gap-2 sm:mt-5" role="tablist" aria-label="Choose a project">
         {projects.map((p, i) => (
           <button
             key={p.slug}
