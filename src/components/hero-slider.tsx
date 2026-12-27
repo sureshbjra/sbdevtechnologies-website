@@ -206,7 +206,7 @@ export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) 
       {/* Caption and controls */}
       <div className="mt-3 flex items-end justify-between gap-3 sm:mt-6 sm:gap-4">
         {/* One fixed-height cell: old and new captions overlap, so the height never changes between slides. */}
-        <div className="grid h-[3.9rem] min-w-0 flex-1 overflow-hidden text-left sm:h-[5.25rem]" aria-live="polite">
+        <div className="grid h-[4.35rem] min-w-0 flex-1 overflow-hidden text-left sm:h-[5.5rem]" aria-live="polite">
           <AnimatePresence initial={false}>
             <motion.div
               key={project.slug}
