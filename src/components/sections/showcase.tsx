@@ -50,7 +50,7 @@ export function Showcase() {
             Products people <span className="text-gradient">use every day</span>
           </span>
         }
-        description="Taxi booking in Fiji, a dental hospital, a pickle shop and a play school. Tap any banner to open the real site."
+        description="Taxi booking in Fiji, a dental hospital, a pickle shop and two schools. Tap any banner to open the real site."
       />
       <div className="showcase-viewport mask-fade-x group relative mt-14 flex overflow-hidden">
         <ul className="showcase-track animate-marquee flex shrink-0 gap-4 pr-4 [--marquee-duration:60s] group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">

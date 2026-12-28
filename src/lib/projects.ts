@@ -110,6 +110,32 @@ export const projects: Project[] = [
     liveUrl: "https://sureshbjra.github.io/Shrishti-international-school-site/",
     theme: { a: "#c2502a", b: "#1e40af", c: "#fdba74" },
   },
+  {
+    slug: "blueberry-school",
+    kicker: "Education · Website",
+    title: "Blueberry Kids School",
+    tagline: "Website for a play school and preschool",
+    text: "A bright, friendly website for a play school and preschool in Ammandivilai, with a page for programs, facilities, gallery, admissions and contact.",
+    points: [
+      "Programs for Playgroup, Pre-KG, LKG and UKG",
+      "Home banner that rotates the school's own photos",
+      "Call, WhatsApp and admission enquiry from every page",
+      "Local SEO so parents nearby find the school on Google",
+    ],
+    tech: ["Next.js", "Tailwind CSS", "shadcn/ui", "Motion", "Local SEO"],
+    accent: "from-violet-500/35 via-pink-500/20 to-transparent",
+    banner: "from-[#3b1a7a] via-[#5b2bb5] to-[#d6337f]",
+    image: {
+      src: "/projects/blueberry-school.webp",
+      alt: "Blueberry Kids School website home page: children playing chess in class",
+    },
+    mobile: {
+      src: "/projects/blueberry-school-mobile.webp",
+      alt: "Blueberry Kids School website on a phone",
+    },
+    liveUrl: "https://sureshbjra.github.io/blueberry-school/",
+    theme: { a: "#5b2bb5", b: "#d6337f", c: "#fbbf24" },
+  },
 ];
 
 export function hostOf(url: string) {

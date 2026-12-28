@@ -170,7 +170,7 @@ export function Hero() {
               <MapPin className="size-3.5 text-[var(--hero-c)]" aria-hidden /> Kanyakumari, India
             </li>
             <li className="flex items-center gap-1.5">
-              <ShieldCheck className="size-3.5 text-[var(--hero-c)]" aria-hidden /> 4 products live
+              <ShieldCheck className="size-3.5 text-[var(--hero-c)]" aria-hidden /> {projects.length} products live
             </li>
             <li className="flex items-center gap-1.5">
               <Sparkles className="size-3.5 text-[var(--hero-c)]" aria-hidden /> Clients in India and abroad
