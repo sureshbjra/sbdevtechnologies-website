@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { ArrowRight, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { HeroSlider } from "@/components/hero-slider";
 import { projects } from "@/lib/projects";
@@ -82,7 +82,7 @@ function Backdrop() {
           }
         />
       ))}
-      <div className="noise absolute inset-0 opacity-[0.06] mix-blend-overlay" />
+      <div className="noise absolute inset-0 hidden opacity-[0.06] mix-blend-overlay sm:block" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
     </div>
   );
@@ -91,9 +91,14 @@ function Backdrop() {
 export function Hero() {
   const [active, setActive] = React.useState(0);
   const theme = projects[active].theme;
+  // Background animations stop once the hero is scrolled away, so they don't compete with scrolling.
+  const ref = React.useRef<HTMLElement>(null);
+  const inView = useInView(ref, { margin: "100px 0px" });
 
   return (
     <section
+      ref={ref}
+      data-paused={inView ? undefined : ""}
       className="hero-theme relative isolate overflow-hidden px-4 pt-[5.5rem] pb-12 sm:pt-40 sm:pb-16"
       style={{ "--hero-a": theme.a, "--hero-b": theme.b, "--hero-c": theme.c } as React.CSSProperties}
     >
@@ -184,7 +189,7 @@ export function Hero() {
           transition={{ duration: 0.9, ease, delay: 0.15 }}
           className="order-3 mx-auto mt-5 w-full min-w-0 max-w-2xl sm:mt-12 lg:mt-0 lg:max-w-none"
         >
-          <HeroSlider onIndexChange={setActive} />
+          <HeroSlider onIndexChange={setActive} visible={inView} />
         </motion.div>
       </div>
     </section>

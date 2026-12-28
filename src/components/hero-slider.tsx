@@ -36,7 +36,14 @@ function useIsSmall() {
   return small;
 }
 
-export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) => void }) {
+export function HeroSlider({
+  onIndexChange,
+  visible = true,
+}: {
+  onIndexChange?: (index: number) => void;
+  /** False while the hero is scrolled off screen: auto-play waits until it comes back. */
+  visible?: boolean;
+}) {
   const reduce = useReducedMotion();
   // Phones get a lighter slide: transform and opacity only, no blur or deep 3D.
   const small = useIsSmall();
@@ -61,7 +68,11 @@ export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) 
     onIndexChange?.(index);
   }, [index, onIndexChange]);
 
-  const auto = playing && !paused && !reduce;
+  const auto = playing && !paused && !reduce && visible;
+  // Coming back on screen restarts the current slide's timer and progress bar.
+  React.useEffect(() => {
+    if (visible) setProgressKey((k) => k + 1);
+  }, [visible]);
   React.useEffect(() => {
     if (!auto) return;
     const id = setTimeout(next, AUTOPLAY_MS);
@@ -154,6 +165,7 @@ export function HeroSlider({ onIndexChange }: { onIndexChange?: (index: number) 
               exit="exit"
               transition={small ? { duration: 0.55, ease } : { duration: 0.9, ease }}
               drag={reduce ? false : "x"}
+              dragDirectionLock
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.25}
               onDragEnd={onDragEnd}

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { DeviceDuo } from "@/components/device-mockup";
+import { PauseOffscreen } from "@/components/motion/pause-offscreen";
 import { SectionHeading } from "@/components/section-heading";
 import { projects, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
@@ -21,7 +22,7 @@ function Banner({ project, duplicate }: { project: Project; duplicate?: boolean 
           project.banner,
         )}
       >
-        <div aria-hidden className="noise absolute inset-0 opacity-[0.08] mix-blend-overlay" />
+        <div aria-hidden className="noise absolute inset-0 opacity-[0.05]" />
         <div aria-hidden className="absolute -top-24 -right-24 size-72 rounded-full bg-white/20 blur-3xl" />
         <div className="relative z-10 sm:w-[40%]">
           <p className="text-[11px] font-medium tracking-[0.18em] text-white/70 uppercase">{project.kicker}</p>
@@ -52,7 +53,7 @@ export function Showcase() {
         }
         description="Taxi booking in Fiji, a dental hospital, a pickle shop and two schools. Tap any banner to open the real site."
       />
-      <div className="showcase-viewport mask-fade-x group relative mt-14 flex overflow-hidden">
+      <PauseOffscreen className="showcase-viewport mask-fade-x group relative mt-14 flex overflow-hidden">
         <ul className="showcase-track animate-marquee flex shrink-0 gap-4 pr-4 [--marquee-duration:60s] group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">
           {projects.map((p) => (
             <Banner key={p.slug} project={p} />
@@ -61,7 +62,7 @@ export function Showcase() {
             <Banner key={`${p.slug}-dup`} project={p} duplicate />
           ))}
         </ul>
-      </div>
+      </PauseOffscreen>
     </section>
   );
 }

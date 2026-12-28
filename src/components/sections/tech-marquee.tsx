@@ -1,3 +1,5 @@
+import { PauseOffscreen } from "@/components/motion/pause-offscreen";
+
 const tech = [
   "Next.js",
   "React",
@@ -24,7 +26,7 @@ export function TechMarquee() {
       <p className="text-center text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
         Built with a modern, proven stack
       </p>
-      <div className="mask-fade-x group relative mt-6 flex overflow-hidden">
+      <PauseOffscreen className="mask-fade-x group relative mt-6 flex overflow-hidden">
         <ul className="animate-marquee flex shrink-0 gap-4 pr-4 group-hover:[animation-play-state:paused]">
           {items.map((t, i) => (
             <li
@@ -36,7 +38,7 @@ export function TechMarquee() {
             </li>
           ))}
         </ul>
-      </div>
+      </PauseOffscreen>
     </section>
   );
 }

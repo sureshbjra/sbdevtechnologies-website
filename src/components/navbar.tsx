@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { LogoLockup } from "@/components/icons";
@@ -16,12 +17,53 @@ export function Navbar() {
 
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 24));
 
+  const pathname = usePathname();
+  const pendingHash = React.useRef<string | null>(null);
+
+  // Lock page scroll while the phone menu is open. The lock goes on <html>, not <body>:
+  // <html> has overflow-x: clip, so a lock on <body> never reaches the page scroller and the
+  // page kept scrolling behind the menu.
   React.useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      root.style.overflow = prev;
     };
   }, [open]);
+
+  // After the menu closes (and the lock is gone), scroll to the section that was tapped.
+  React.useEffect(() => {
+    if (open || !pendingHash.current) return;
+    const id = pendingHash.current;
+    pendingHash.current = null;
+    const frame = requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", `#${id}`);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
+
+  // Close the menu if the screen grows to desktop size while it is open.
+  React.useEffect(() => {
+    if (!open) return;
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = () => mq.matches && setOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [open]);
+
+  function onMenuLink(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    const [path, hash] = href.split("#");
+    if (hash && (path === "" || path === pathname)) {
+      e.preventDefault();
+      pendingHash.current = hash;
+    }
+    setOpen(false);
+  }
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
@@ -79,13 +121,13 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 top-0 -z-10 bg-background/90 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 top-0 -z-10 overflow-y-auto overscroll-contain bg-background/95 backdrop-blur-xl md:hidden"
           >
             <motion.ul
               initial="hidden"
               animate="show"
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } }}
-              className="flex h-full flex-col justify-center gap-2 px-8"
+              className="flex min-h-full flex-col justify-center gap-2 px-8 pt-24 pb-10"
             >
               {[...site.nav, { label: "Contact", href: "/#contact" }].map((item) => (
                 <motion.li
@@ -94,7 +136,7 @@ export function Navbar() {
                 >
                   <a
                     href={item.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => onMenuLink(e, item.href)}
                     className="block py-3 font-display text-4xl font-semibold tracking-tight"
                   >
                     {item.label}
